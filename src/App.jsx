@@ -1,9 +1,10 @@
-
 import { useEffect, useRef, useState } from "react";
+import { motion, useInView as useFramerInView } from "framer-motion";
 import "./app.css";
 
+// ── Data ────────────────────────────────────────────────────────────────────
+
 const NAV_LINKS = [
-  { label: "Home", href: "#home" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "About", href: "#about" },
@@ -37,8 +38,8 @@ const EXPERIENCE = [
   {
     title: "Application Support Engineer",
     company: "ESB",
-    unit: "Graduate - Enterprise Services Unit",
-    dates: "Sep 2024 - Present",
+    unit: "Graduate — Enterprise Services Unit",
+    dates: "Sep 2024 – Present",
     type: "Full-time",
     responsibilities: [
       "Providing technical expertise for complex support issues across Tier 1 critical applications.",
@@ -47,26 +48,26 @@ const EXPERIENCE = [
       "Troubleshooting application performance issues and performing root cause analysis.",
       "Logging activity in MSM and supporting change management through CAB processes.",
     ],
-    tech: ["Enterprise IT", "Change Management", "Incident Management", "MSM", "Root Cause Analysis", "Python", "SQL", "Powershell"],
+    tech: ["Enterprise IT", "Change Management", "Incident Management", "MSM", "Root Cause Analysis", "Python", "SQL", "PowerShell"],
   },
   {
     title: "Software Developer",
     company: "Z12 Performance",
     unit: "Freelance",
-    dates: "Sep 2022 - May 2023",
+    dates: "Sep 2022 – May 2023",
     type: "Freelance",
     responsibilities: [
       "Designed and developed web software tailored to client requirements.",
       "Built and maintained performant frontend and backend systems.",
       "Worked directly with stakeholders to translate ideas into working products.",
     ],
-    tech: ["Web Development", "React", "JavaScript", "Python", "SQL", "Powershell", ],
+    tech: ["React", "JavaScript", "Python", "SQL", "PowerShell"],
   },
   {
     title: "Software Automation Engineering Intern",
     company: "Johnson & Johnson Vision Care",
     unit: "Engineering",
-    dates: "May 2021 - Jan 2022",
+    dates: "May 2021 – Jan 2022",
     type: "Internship",
     responsibilities: [
       "Developed automation scripts to support engineering workflows.",
@@ -80,8 +81,7 @@ const EXPERIENCE = [
 const PROJECTS = [
   {
     name: "SFWeb",
-    description:
-      "A full-stack personal site used to show my approach to frontend, backend, and deployment.",
+    description: "A full-stack personal site used to show my approach to frontend, backend, and deployment.",
     tech: ["React", "FastAPI", "Python", "Tailwind CSS"],
     category: "Full Stack",
     demo: "https://www.sfweb.ie/",
@@ -90,8 +90,7 @@ const PROJECTS = [
   },
   {
     name: "PlateProgress",
-    description:
-      "A fitness tracking app for logging plate progressions, personal bests, and training history.",
+    description: "A fitness tracking app for logging plate progressions, personal bests, and training history.",
     tech: ["React", "JavaScript", "NoSQL", "Tailwind CSS"],
     category: "Full Stack",
     demo: "https://www.plateprogress.com/",
@@ -99,8 +98,17 @@ const PROJECTS = [
     image: "/media/plateprogress.jpg",
   },
   {
+    name: "BuySmart",
+    description: "Irish homebuying toolkit with affordability calculators, market insights, neighborhood reports, and data visualizations.",
+    tech: ["Next.js", "Data Visualization", "Data Cleansing", "PostgreSQL", "Tailwind CSS", "ShadCN", "JavaScript"],
+    category: "Full Stack",
+    demo: "https://buysmart.ie/",
+    github: "https://github.com/seanfitz121",
+    image: "/media/buysmart.png",
+  },
+  {
     name: "Apex Gym",
-    description: "Frontend static site for a local gym, designed to convert visitors with clear information architecture, compelling visuals, and a focus on user experience.",
+    description: "Frontend static site for a local gym, designed to convert visitors with clear information architecture and compelling visuals.",
     tech: ["Next.js", "TailwindCSS", "ShadCN"],
     category: "Frontend",
     demo: "https://apex-gym-flame.vercel.app/",
@@ -108,23 +116,22 @@ const PROJECTS = [
     image: "/media/apexgym.png",
   },
   {
-    name: "Hireloom",
-    description: "AI-powered CV/Resume tailoring and job application platform that streamlines the job search process with personalized document generation and application tracking.",
-    tech: ["Next.js", "Auth", "OpenRouter API", "Stripe", "PostgreSQL"],
-    category: "AI / GenAI",
-    demo: "https://hireloom.app",
-    github: "https://github.com/seanfitz121",
-    image: "/media/hireloom.png",
-  },
-  {
     name: "Swift Plumbing Demo",
-    description:
-      "A responsive local-business site focused on clear services, contact flow, and mobile usability.",
+    description: "A responsive local-business site focused on clear services, contact flow, and mobile usability.",
     tech: ["React", "JavaScript", "HTML/CSS", "Tailwind CSS"],
     category: "Frontend",
     demo: "https://swiftplumbing.replit.app/",
     github: "https://github.com/seanfitz121",
     image: "/media/plumber.png",
+  },
+  {
+    name: "Hireloom",
+    description: "AI-powered CV/Resume tailoring and job application platform with personalised document generation and application tracking.",
+    tech: ["Next.js", "Auth", "OpenRouter API", "Stripe", "PostgreSQL"],
+    category: "AI / GenAI",
+    demo: "https://hireloom.app",
+    github: "https://github.com/seanfitz121",
+    image: "/media/hireloom.png",
   },
 ];
 
@@ -133,125 +140,85 @@ const QUALIFICATIONS = [
     type: "Degree",
     title: "BSc in Computer Systems",
     institution: "University of Limerick",
-    dates: "2019 - 2023",
-    detail: "First Class Honours (1:1) | QCA 3.43",
+    dates: "2019 – 2023",
+    detail: "First Class Honours (1:1)|QCA 3.43",
   },
   {
     type: "Current Role",
     title: "IT Graduate Programme",
     institution: "ESB Networks",
-    dates: "2023 - Present",
-    detail: "Enterprise IT | Tier 1 Applications | Change and Incident Management",
+    dates: "2023 – Present",
+    detail: "Enterprise IT|Tier 1 Applications|Change & Incident Management",
   },
   {
     type: "Experience",
     title: "Software Automation Engineering",
     institution: "Johnson & Johnson Vision Care",
-    dates: "2021 - 2022",
-    detail: "Regulated Engineering Environment | Python Automation | Cross-Functional Teams",
+    dates: "2021 – 2022",
+    detail: "Regulated Engineering Environment|Python Automation|Cross-Functional Teams",
   },
   {
     type: "Ongoing Learning",
-    title: "Cloud and Modern Web Development",
+    title: "Cloud & Modern Web Development",
     institution: "Self-directed",
-    dates: "2024 - Present",
-    detail: "FastAPI | AI Integrations | Cloud Deployment and Production-Grade Full-Stack Systems",
+    dates: "2024 – Present",
+    detail: "FastAPI|AI Integrations|Cloud Deployment|Production-Grade Full-Stack Systems",
   },
 ];
 
 const HIGHLIGHTS = [
-  { value: "3+", label: "Years in enterprise and product environments" },
-  { value: "5", label: "Live portfolio projects across product and service work" },
-  { value: "1:1", label: "First Class Honours in Computer Science" },
+  { value: "3+", label: "Years in enterprise & product environments" },
+  { value: "6", label: "Live portfolio projects shipped" },
+  { value: "1:1", label: "First Class Honours - Computer Science" },
 ];
 
 const PRINCIPLES = [
-  {
-    title: "Enterprise support",
-    text: "Experience supporting critical applications with structured troubleshooting and change processes.",
-  },
-  {
-    title: "Product delivery",
-    text: "I build and ship full-stack web products with practical architecture and maintainable code.",
-  },
-  {
-    title: "Current focus",
-    text: "Cloud deployment, API integrations, and AI-enabled product features.",
-  },
+  { title: "Enterprise support", text: "Experience supporting critical applications with structured troubleshooting and change processes." },
+  { title: "Product delivery", text: "I build and ship full-stack web products with practical architecture and maintainable code." },
+  { title: "Current focus", text: "Cloud deployment, API integrations, and AI-enabled product features." },
 ];
+
+// ── Hooks ────────────────────────────────────────────────────────────────────
 
 function useScrollSpy(ids) {
   const [active, setActive] = useState(ids[0]);
-
   useEffect(() => {
     const onScroll = () => {
       const scrollY = window.scrollY + 160;
-      let nextActive = ids[0];
-
+      let next = ids[0];
       ids.forEach((id) => {
-        const element = document.getElementById(id);
-        if (element && element.offsetTop <= scrollY) {
-          nextActive = id;
-        }
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollY) next = id;
       });
-
-      setActive(nextActive);
+      setActive(next);
     };
-
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [ids]);
-
   return active;
 }
 
-function useInView(ref, threshold = 0.2) {
-  const [visible, setVisible] = useState(false);
+// ── Reveal wrapper ───────────────────────────────────────────────────────────
 
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return undefined;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold }
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [ref, threshold]);
-
-  return visible;
-}
-
-function Reveal({ children, delay = 0, className = "" }) {
+function Reveal({ children, delay = 0, className = "", style = {} }) {
   const ref = useRef(null);
-  const visible = useInView(ref);
-
+  const inView = useFramerInView(ref, { once: true, margin: "-60px" });
   return (
-    <div
+    <motion.div
       ref={ref}
-      className={`${className} reveal ${visible ? "reveal-visible" : ""}`.trim()}
-      style={{ transitionDelay: `${delay}ms` }}
+      className={className}
+      style={style}
+      initial={{ opacity: 0, y: 22 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: delay / 1000 }}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }
 
-function IconArrow() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M5 12h14M13 7l6 5-6 5" />
-    </svg>
-  );
-}
+// ── Icons (SVG inline) ────────────────────────────────────────────────────────
 
 function IconGithub() {
   return (
@@ -260,7 +227,6 @@ function IconGithub() {
     </svg>
   );
 }
-
 function IconLinkedIn() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -268,7 +234,6 @@ function IconLinkedIn() {
     </svg>
   );
 }
-
 function IconMail() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -276,7 +241,48 @@ function IconMail() {
     </svg>
   );
 }
-
+function IconMenu() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </svg>
+  );
+}
+function IconClose() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m6 6 12 12M18 6 6 18" />
+    </svg>
+  );
+}
+function IconArrow() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 12h14M13 7l6 5-6 5" />
+    </svg>
+  );
+}
+function IconExternalLink() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3" />
+    </svg>
+  );
+}
+function IconPhone() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" style={{fill:"currentColor"}}>
+      <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.26.2 2.47.57 3.58a1 1 0 0 1-.25 1.01L6.62 10.79Z" />
+    </svg>
+  );
+}
+function IconLocation() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" style={{fill:"currentColor"}}>
+      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+    </svg>
+  );
+}
 function IconSun() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -285,7 +291,6 @@ function IconSun() {
     </svg>
   );
 }
-
 function IconMoon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -294,486 +299,411 @@ function IconMoon() {
   );
 }
 
-function IconMenu() {
+// ── Section Heading ──────────────────────────────────────────────────────────
+
+function SectionHeading({ label, title, sub }) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M4 7h16M4 12h16M4 17h16" />
-    </svg>
+    <div className="section-head">
+      <p className="section-label">{label}</p>
+      <h2 className="section-title">{title}</h2>
+      {sub && <p className="section-sub">{sub}</p>}
+    </div>
   );
 }
 
-function IconClose() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="m6 6 12 12M18 6 6 18" />
-    </svg>
-  );
-}
-function AppShell({ theme, onToggleTheme }) {
+// ── Main App ─────────────────────────────────────────────────────────────────
+
+export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const active = useScrollSpy(NAV_LINKS.map((item) => item.href.slice(1)));
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem("theme");
+    if (saved === "dark" || saved === "light") return saved;
+    return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  });
+  const active = useScrollSpy(["home", ...NAV_LINKS.map((l) => l.href.slice(1))]);
 
   useEffect(() => {
-    document.body.classList.add("portfolio-body");
-    return () => document.body.classList.remove("portfolio-body");
-  }, []);
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
 
   useEffect(() => {
-    const closeMenu = () => setMenuOpen(false);
-    window.addEventListener("resize", closeMenu);
-    return () => window.removeEventListener("resize", closeMenu);
+    const close = () => setMenuOpen(false);
+    window.addEventListener("resize", close);
+    return () => window.removeEventListener("resize", close);
   }, []);
 
-  const handleNavigate = (href) => {
+  const nav = (href) => {
     setMenuOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    const el = document.querySelector(href);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText("fitzgibbonsean2@gmail.com");
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setCopied(false);
-    }
+      setTimeout(() => setCopied(false), 1800);
+    } catch { /* noop */ }
   };
 
-  const skillGroups = SKILLS.reduce((groups, skill) => {
-    groups[skill.category] = groups[skill.category] || [];
-    groups[skill.category].push(skill.name);
-    return groups;
+  const skillGroups = SKILLS.reduce((acc, s) => {
+    acc[s.category] = acc[s.category] || [];
+    acc[s.category].push(s.name);
+    return acc;
   }, {});
 
   return (
-    <div className="site-shell">
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
 
-      <div className="ambient ambient-a" aria-hidden="true" />
-      <div className="ambient ambient-b" aria-hidden="true" />
-      <div className="grid-glow" aria-hidden="true" />
+      {/* Background effects */}
+      <div className="grid-bg" aria-hidden="true" />
+      <div className="glow-a" aria-hidden="true" />
+      <div className="glow-b" aria-hidden="true" />
 
-      <header className="site-header">
-        <div className="nav-wrap">
-          <button className="brand" onClick={() => handleNavigate("#home")} aria-label="Go to top of page">
-            <span className="brand-copy">
-              <strong>Sean Fitzgibbon</strong>
-              <span>Portfolio</span>
-            </span>
-          </button>
+      <div className="site-wrap">
 
-          <div className="header-panel">
+        {/* ── Header ── */}
+        <header className="site-header">
+          <div className="nav-inner">
+            <button className="brand" onClick={() => nav("#home")} aria-label="Go to top">
+              Sean <span>Fitzgibbon</span>
+            </button>
+
             <nav className="desktop-nav" aria-label="Primary">
-              {NAV_LINKS.map((item) => {
-                const sectionId = item.href.slice(1);
-                return (
-                  <button
-                    key={item.href}
-                    className={active === sectionId ? "nav-link nav-link-active" : "nav-link"}
-                    onClick={() => handleNavigate(item.href)}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
+              {NAV_LINKS.map((l) => (
+                <button
+                  key={l.href}
+                  className={`nav-btn${active === l.href.slice(1) ? " active" : ""}`}
+                  onClick={() => nav(l.href)}
+                >
+                  {l.label}
+                </button>
+              ))}
             </nav>
 
-            <div className="header-actions">
-              <button
-                className={theme === "dark" ? "theme-button theme-button-dark" : "theme-button theme-button-light"}
-                onClick={onToggleTheme}
-                aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-              >
-                <span className="theme-toggle-track" aria-hidden="true">
-                  <span className="theme-toggle-icon theme-toggle-sun">
-                    <IconSun />
-                  </span>
-                  <span className="theme-toggle-icon theme-toggle-moon">
-                    <IconMoon />
-                  </span>
-                  <span className="theme-toggle-thumb" />
-                </span>
-                <span className="sr-only">{theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}</span>
+            <div className="header-right">
+              <button className="theme-btn" onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>
+                {theme === "dark" ? <IconSun /> : <IconMoon />}
               </button>
-              <div className="header-divider" aria-hidden="true" />
-              <a
-                className="social-button linkedin-button"
-                href="https://www.linkedin.com/in/sean-fitzgibbon-96188721b/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Open LinkedIn profile"
-              >
-                <IconLinkedIn />
-                <span className="social-label">LinkedIn</span>
-              </a>
-              <a
-                className="social-button github-button"
-                href="https://github.com/seanfitz121"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Open GitHub profile"
-              >
+              <a className="header-social" href="https://github.com/seanfitz121" target="_blank" rel="noreferrer" aria-label="GitHub">
                 <IconGithub />
-                <span className="sr-only">GitHub</span>
               </a>
+              <a className="header-social" href="https://www.linkedin.com/in/sean-fitzgibbon-96188721b/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                <IconLinkedIn />
+              </a>
+              <button className="header-cta" onClick={() => nav("#contact")}>
+                Get in touch
+              </button>
             </div>
+
+            <button
+              className="menu-toggle"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+            >
+              {menuOpen ? <IconClose /> : <IconMenu />}
+            </button>
           </div>
 
-          <button
-            className="menu-toggle"
-            onClick={() => setMenuOpen((value) => !value)}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-nav"
-            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-          >
-            {menuOpen ? <IconClose /> : <IconMenu />}
-          </button>
-        </div>
-
-        <div id="mobile-nav" className={menuOpen ? "mobile-panel mobile-panel-open" : "mobile-panel"}>
-          <nav aria-label="Mobile">
-            {NAV_LINKS.map((item) => (
-              <button key={item.href} className="mobile-link" onClick={() => handleNavigate(item.href)}>
-                {item.label}
+          <div className={`mobile-menu${menuOpen ? " open" : ""}`} id="mobile-nav">
+            {NAV_LINKS.map((l) => (
+              <button key={l.href} className="mobile-nav-btn" onClick={() => nav(l.href)}>
+                {l.label}
               </button>
             ))}
-            <button className="mobile-link theme-mobile" onClick={onToggleTheme}>
-              Switch to {theme === "dark" ? "light" : "dark"} mode
+            <button className="mobile-theme-btn" onClick={toggleTheme}>
+              {theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
             </button>
             <a className="mobile-cta" href="https://www.linkedin.com/in/sean-fitzgibbon-96188721b/" target="_blank" rel="noreferrer">
-              View LinkedIn
-            </a>
-            <a className="mobile-cta" href="https://github.com/seanfitz121" target="_blank" rel="noreferrer">
-              View GitHub
-            </a>
-          </nav>
-        </div>
-      </header>
-
-      <main id="main">
-        <section id="home" className="hero section">
-          <div className="container hero-grid">
-            <Reveal className="hero-copy">
-              <div className="hero-intro">
-                <p className="hero-kicker">Full-stack developer</p>
-                <p className="hero-note">Enterprise support, product delivery, and modern web systems</p>
-              </div>
-              <h1>
-                Hello, I&apos;m <span>Sean</span>.
-              </h1>
-              <p className="hero-summary">
-                I build and support web software across enterprise IT and product development.
-              </p>
-              <div className="hero-stats-tile" aria-label="Quick experience highlights">
-                <ul className="hero-stats">
-                  {HIGHLIGHTS.map((item) => (
-                    <li key={item.label} className="hero-stat-item">
-                      <strong>{item.value}</strong>
-                      <span>{item.label}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="hero-actions">
-                <button className="primary-button" onClick={() => handleNavigate("#projects")}>
-                  View projects
-                  <IconArrow />
-                </button>
-                <button className="secondary-button" onClick={() => handleNavigate("#contact")}>
-                  Contact me
-                </button>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        <section id="experience" className="section">
-          <div className="container">
-            <Reveal>
-              <SectionHeading
-                tag="Experience"
-                title="Experience"
-                text="Roles focused on enterprise application support, software development, and automation."
-              />
-            </Reveal>
-
-            <div className="timeline">
-              {EXPERIENCE.map((item, index) => (
-                <Reveal key={item.title} delay={index * 90}>
-                  <article className="timeline-card">
-                    <div className="timeline-meta">
-                      <span>{item.type}</span>
-                      <span>{item.dates}</span>
-                    </div>
-                    <h3>{item.title}</h3>
-                    <p className="timeline-company">
-                      {item.company} <span>{item.unit}</span>
-                    </p>
-                    <ul className="timeline-list">
-                      {item.responsibilities.map((point) => (
-                        <li key={point}>{point}</li>
-                      ))}
-                    </ul>
-                    <div className="tag-row">
-                      {item.tech.map((tag) => (
-                        <span key={tag} className="tag">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="projects" className="section section-emphasis">
-          <div className="container">
-            <Reveal>
-              <SectionHeading
-                tag="Projects"
-                title="Projects"
-                text="Examples of products and client demos I have built."
-              />
-            </Reveal>
-
-            <div className="projects-grid">
-              {PROJECTS.map((project, index) => (
-                <Reveal key={project.name} delay={index * 110}>
-                  <article className="project-card">
-                    <div className="project-media">
-                      <img src={project.image} alt={`${project.name} project preview`} loading="lazy" />
-                    </div>
-                    <div className="project-body">
-                      <div className="project-head">
-                        <div>
-                          <p className="mini-label">{project.category}</p>
-                          <h3>{project.name}</h3>
-                        </div>
-                        <a href={project.demo} target="_blank" rel="noreferrer" className="icon-link" aria-label={`Open ${project.name} demo`}>
-                          <IconArrow />
-                        </a>
-                      </div>
-                      <p>{project.description}</p>
-                      <div className="tag-row">
-                        {project.tech.map((tag) => (
-                          <span key={tag} className="tag">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                      <div className="project-actions">
-                        <a href={project.demo} target="_blank" rel="noreferrer" className="inline-link">
-                          Live demo
-                        </a>
-                        <a href={project.github} target="_blank" rel="noreferrer" className="inline-link subtle-link">
-                          Source profile
-                        </a>
-                      </div>
-                    </div>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-        <section id="about" className="section">
-          <div className="container about-grid">
-            <Reveal>
-              <SectionHeading
-                tag="About"
-                title="About"
-                text="Here is the kind of work I do and where I am currently improving."
-              />
-            </Reveal>
-
-            <Reveal delay={120} className="about-copy">
-              <p>
-                I am currently focused on improving cloud deployment skills, full-stack architecture, and AI-assisted features in web products.
-              </p>
-              <p>
-                I am looking to work in teams where I can contribute across frontend, backend, and production delivery.
-              </p>
-            </Reveal>
-
-            <div className="principles-grid">
-              {PRINCIPLES.map((item, index) => (
-                <Reveal key={item.title} delay={index * 100}>
-                  <article className="principle-card">
-                    <p className="mini-label">0{index + 1}</p>
-                    <h3>{item.title}</h3>
-                    <p>{item.text}</p>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-
-            <Reveal className="skills-panel">
-              <div className="skills-header">
-                <p className="mini-label">Technical mix</p>
-                <h3>Skill architecture</h3>
-              </div>
-              <div className="skill-groups">
-                {Object.entries(skillGroups).map(([group, items]) => (
-                  <div key={group} className="skill-group">
-                    <strong>{group}</strong>
-                    <div className="tag-row">
-                      {items.map((item) => (
-                        <span key={item} className="tag">
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        <section id="qualifications" className="section section-emphasis">
-          <div className="container">
-            <Reveal>
-              <SectionHeading
-                tag="Qualifications"
-                title="Qualifications"
-                text="Education, current role, and areas of ongoing learning."
-              />
-            </Reveal>
-
-            <div className="qualification-grid">
-              {QUALIFICATIONS.map((item, index) => (
-                <Reveal key={item.title} delay={index * 90}>
-                  <article className="qualification-card">
-                    <p className="mini-label">{item.type}</p>
-                    <div className="qualification-head">
-                      <h3>{item.title}</h3>
-                      <strong>{item.institution}</strong>
-                      <span className="qualification-dates">{item.dates}</span>
-                    </div>
-                    <ul className="qualification-list">
-                      {(item.detail.includes("|") ? item.detail.split("|") : item.detail.split(","))
-                        .map((part) => part.trim())
-                        .filter(Boolean)
-                        .map((point) => (
-                          <li key={point}>
-                            <span className="qualification-check" aria-hidden="true">
-                              ✓
-                            </span>
-                            <span>{point}</span>
-                          </li>
-                        ))}
-                    </ul>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="contact" className="section">
-          <div className="container">
-            <Reveal>
-              <SectionHeading
-                tag="Contact"
-                title="Contact"
-                text="If you want to discuss roles, projects, or collaboration, feel free to reach out."
-              />
-            </Reveal>
-
-            <Reveal delay={120}>
-              <div className="contact-panel">
-                <div className="contact-grid">
-                  <button className="contact-card" onClick={copyEmail}>
-                    <div className="contact-icon">
-                      <IconMail />
-                    </div>
-                    <div>
-                      <p className="mini-label">Email</p>
-                      <strong>fitzgibbonsean2@gmail.com</strong>
-                      <span>{copied ? "Copied to clipboard" : "Tap or click to copy"}</span>
-                    </div>
-                  </button>
-
-                  <a className="contact-card" href="https://www.linkedin.com/in/sean-fitzgibbon-96188721b/" target="_blank" rel="noreferrer">
-                    <div className="contact-icon">
-                      <IconLinkedIn />
-                    </div>
-                    <div>
-                      <p className="mini-label">LinkedIn</p>
-                      <strong>sean-fitzgibbon</strong>
-                      <span>Open profile</span>
-                    </div>
-                  </a>
-
-                  <a className="contact-card" href="https://github.com/seanfitz121" target="_blank" rel="noreferrer">
-                    <div className="contact-icon">
-                      <IconGithub />
-                    </div>
-                    <div>
-                      <p className="mini-label">GitHub</p>
-                      <strong>github.com/seanfitz121</strong>
-                      <span>View repositories</span>
-                    </div>
-                  </a>
-                </div>
-
-                <div className="contact-footer">
-                  <span>Limerick, Ireland</span>
-                  <span>+353 85 841 6639</span>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-      </main>
-
-      <footer className="site-footer">
-        <div className="container footer-inner">
-          <p>Copyright 2026 Sean Fitzgibbon</p>
-          <div className="footer-links">
-            <a href="https://github.com/seanfitz121" target="_blank" rel="noreferrer">
-              GitHub
-            </a>
-            <a href="https://www.linkedin.com/in/sean-fitzgibbon-96188721b/" target="_blank" rel="noreferrer">
               LinkedIn
             </a>
           </div>
-        </div>
-      </footer>
-    </div>
+        </header>
+
+        <main id="main">
+
+          {/* ── Hero ── */}
+          <section id="home" className="hero-section">
+            <div className="container">
+              <motion.div
+                initial={{ opacity: 0, y: 28 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="hero-badge">
+                  <span className="hero-badge-dot" aria-hidden="true" />
+                  Full-stack developer · Open to opportunities
+                </div>
+
+                <h1 className="hero-title">
+                  Hello, I&apos;m<br />
+                  <span className="accent">Sean.</span>
+                </h1>
+
+                <p className="hero-sub">
+                  I build and support web software across enterprise IT and product development - from Tier 1 application support to shipping full-stack products.
+                </p>
+
+                <div className="hero-actions">
+                  <button className="btn-primary" onClick={() => nav("#projects")}>
+                    View projects <IconArrow />
+                  </button>
+                  <button className="btn-secondary" onClick={() => nav("#contact")}>
+                    Contact me
+                  </button>
+                </div>
+
+                <div className="hero-stats">
+                  {HIGHLIGHTS.map((h) => (
+                    <div key={h.label} className="hero-stat">
+                      <strong>{h.value}</strong>
+                      <span>{h.label}</span>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            </div>
+          </section>
+
+          {/* ── Experience ── */}
+          <section id="experience" className="section">
+            <div className="container">
+              <Reveal>
+                <SectionHeading
+                  label="Experience"
+                  title="Work history"
+                  sub="Roles focused on enterprise application support, software development, and automation."
+                />
+              </Reveal>
+              <div className="experience-list">
+                {EXPERIENCE.map((item, i) => (
+                  <Reveal key={item.title} delay={i * 80}>
+                    <article className="glass-card exp-card">
+                      <div className="exp-meta">
+                        <span className="exp-badge">{item.type}</span>
+                        <span className="exp-dates">{item.dates}</span>
+                      </div>
+                      <h3 className="exp-title">{item.title}</h3>
+                      <p className="exp-company">
+                        <strong>{item.company}</strong> &mdash; {item.unit}
+                      </p>
+                      <ul className="exp-list">
+                        {item.responsibilities.map((r) => <li key={r}>{r}</li>)}
+                      </ul>
+                      <div className="tag-row">
+                        {item.tech.map((t) => <span key={t} className="tag">{t}</span>)}
+                      </div>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* ── Projects ── */}
+          <section id="projects" className="section">
+            <div className="container">
+              <Reveal>
+                <SectionHeading
+                  label="Projects"
+                  title="What I've built"
+                  sub="Examples of products and client demos I have shipped."
+                />
+              </Reveal>
+              <div className="projects-grid">
+                {PROJECTS.map((p, i) => (
+                  <Reveal key={p.name} delay={i * 90} style={{ display: "contents" }}>
+                    <article className="glass-card project-card">
+                      <div className="project-img-wrap">
+                        <img src={p.image} alt={`${p.name} preview`} className="project-img" loading="lazy" />
+                      </div>
+                      <div className="project-body">
+                        <p className="project-cat">{p.category}</p>
+                        <h3 className="project-name">{p.name}</h3>
+                        <p className="project-desc">{p.description}</p>
+                        <div className="tag-row">
+                          {p.tech.map((t) => <span key={t} className="tag">{t}</span>)}
+                        </div>
+                        <div className="project-links">
+                          <a href={p.demo} target="_blank" rel="noreferrer" className="project-link project-link-primary">
+                            Live demo <IconExternalLink />
+                          </a>
+                          <a href={p.github} target="_blank" rel="noreferrer" className="project-link">
+                            GitHub <IconExternalLink />
+                          </a>
+                        </div>
+                      </div>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* ── About ── */}
+          <section id="about" className="section">
+            <div className="container">
+              <Reveal>
+                <SectionHeading
+                  label="About"
+                  title="Who I am"
+                  sub="The kind of work I do and where I am currently improving."
+                />
+              </Reveal>
+              <div className="about-body">
+                <div>
+                  <div className="about-text">
+                    <p>
+                      I&apos;m currently focused on improving <strong>cloud deployment skills</strong>, full-stack architecture, and AI-assisted features in web products.
+                    </p>
+                    <p>
+                      I&apos;m looking to work in teams where I can contribute across <strong>frontend, backend, and production delivery</strong>.
+                    </p>
+                  </div>
+                  <div className="principles-list">
+                    {PRINCIPLES.map((item, i) => (
+                      <Reveal key={item.title} delay={i * 80}>
+                        <article className="glass-card principle-card">
+                          <p className="principle-num">0{i + 1}</p>
+                          <h3 className="principle-title">{item.title}</h3>
+                          <p className="principle-text">{item.text}</p>
+                        </article>
+                      </Reveal>
+                    ))}
+                  </div>
+                </div>
+
+                <Reveal delay={120}>
+                  <div className="glass-card skills-panel">
+                    <h3 className="skills-panel-title">Skill architecture</h3>
+                    <p className="skills-panel-sub">Technical mix across frontend, backend, and enterprise tooling.</p>
+                    {Object.entries(skillGroups).map(([group, items]) => (
+                      <div key={group} className="skill-group">
+                        <p className="skill-group-label">{group}</p>
+                        <div className="tag-row">
+                          {items.map((item) => <span key={item} className="tag">{item}</span>)}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </Reveal>
+              </div>
+            </div>
+          </section>
+
+          {/* ── Qualifications ── */}
+          <section id="qualifications" className="section">
+            <div className="container">
+              <Reveal>
+                <SectionHeading
+                  label="Qualifications"
+                  title="Education & credentials"
+                  sub="Degree, current role, and areas of ongoing learning."
+                />
+              </Reveal>
+              <div className="qual-grid">
+                {QUALIFICATIONS.map((item, i) => (
+                  <Reveal key={item.title} delay={i * 80} style={{ display: "contents" }}>
+                    <article className="glass-card qual-card">
+                      <p className="qual-type">{item.type}</p>
+                      <h3 className="qual-title">{item.title}</h3>
+                      <p className="qual-inst">{item.institution}</p>
+                      <p className="qual-dates">{item.dates}</p>
+                      <ul className="qual-points">
+                        {item.detail.split("|").map((pt) => pt.trim()).filter(Boolean).map((pt) => (
+                          <li key={pt}>
+                            <span className="qual-check">✓</span>
+                            <span>{pt}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* ── Contact ── */}
+          <section id="contact" className="section">
+            <div className="container">
+              <Reveal>
+                <SectionHeading
+                  label="Contact"
+                  title="Get in touch"
+                  sub="Open to discussing roles, projects, or collaboration. Feel free to reach out."
+                />
+              </Reveal>
+              <Reveal delay={100}>
+                <div className="glass-card" style={{ overflow: "hidden" }}>
+                  <div className="contact-top">
+                    <button className="contact-card" onClick={copyEmail}>
+                      <div className="contact-icon"><IconMail /></div>
+                      <div>
+                        <p className="contact-label">Email</p>
+                        <span className="contact-value">fitzgibbonsean2@gmail.com</span>
+                        <span className="contact-hint">{copied ? "Copied!" : "Click to copy"}</span>
+                      </div>
+                    </button>
+                    <a className="contact-card" href="https://www.linkedin.com/in/sean-fitzgibbon-96188721b/" target="_blank" rel="noreferrer">
+                      <div className="contact-icon"><IconLinkedIn /></div>
+                      <div>
+                        <p className="contact-label">LinkedIn</p>
+                        <span className="contact-value">sean-fitzgibbon</span>
+                        <span className="contact-hint">Open profile</span>
+                      </div>
+                    </a>
+                    <a className="contact-card" href="https://github.com/seanfitz121" target="_blank" rel="noreferrer">
+                      <div className="contact-icon"><IconGithub /></div>
+                      <div>
+                        <p className="contact-label">GitHub</p>
+                        <span className="contact-value">seanfitz121</span>
+                        <span className="contact-hint">View repositories</span>
+                      </div>
+                    </a>
+                  </div>
+                  <div className="contact-bottom">
+                    <div className="contact-card" style={{ cursor: "default" }}>
+                      <div className="contact-icon"><IconLocation /></div>
+                      <div>
+                        <p className="contact-label">Location</p>
+                        <span className="contact-value">Limerick, Ireland</span>
+                        <span className="contact-hint">Available remotely</span>
+                      </div>
+                    </div>
+                    <a className="contact-card" href="tel:+353858416639">
+                      <div className="contact-icon"><IconPhone /></div>
+                      <div>
+                        <p className="contact-label">Phone</p>
+                        <span className="contact-value">+353 85 841 6639</span>
+                        <span className="contact-hint">Call or WhatsApp</span>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </Reveal>
+            </div>
+          </section>
+
+        </main>
+
+        <footer className="site-footer">
+          <div className="container footer-inner">
+            <p>© 2026 Sean Fitzgibbon</p>
+            <div className="footer-links">
+              <a href="https://github.com/seanfitz121" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="https://www.linkedin.com/in/sean-fitzgibbon-96188721b/" target="_blank" rel="noreferrer">LinkedIn</a>
+            </div>
+          </div>
+        </footer>
+
+      </div>
+    </>
   );
-}
-
-function SectionHeading({ tag, title, text }) {
-  return (
-    <div className="section-heading">
-      <p className="section-tag">{tag}</p>
-      <h2>{title}</h2>
-      <p className="section-text">{text}</p>
-    </div>
-  );
-}
-
-export default function App() {
-  const [theme, setTheme] = useState(() => {
-    if (typeof window === "undefined") return "dark";
-    const saved = window.localStorage.getItem("theme");
-    if (saved === "dark" || saved === "light") return saved;
-    return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-  });
-
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    window.localStorage.setItem("theme", theme);
-  }, [theme]);
-
-  return <AppShell theme={theme} onToggleTheme={() => setTheme((value) => (value === "dark" ? "light" : "dark"))} />;
 }
